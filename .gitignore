@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Builds & caches
+.next/
+dist/
+out/
+.turbo/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+apps/web/test-results/
+apps/web/playwright-report/
+apps/web/blob-report/
+
+# Local setup notes (keep out of GitHub)
+تظبيط اي ويبسايت بعد كدا/
+

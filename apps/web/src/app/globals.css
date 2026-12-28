@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: 250 249 246;
+  --bg-surface: 255 255 255;
+  --bg-elevated: 243 242 238;
+  --text-primary: 24 24 27;
+  --text-muted: 100 116 139;
+  --accent-primary: 15 118 110;
+  --accent-emerald: 13 148 136;
+  --accent-cyan: 15 118 110;
+  --accent-amber: 180 83 9;
+  --border-subtle: 228 228 231;
+}
+
+.dark {
+  --bg-canvas: 18 20 23;
+  --bg-surface: 27 30 35;
+  --bg-elevated: 37 41 48;
+  --text-primary: 244 244 245;
+  --text-muted: 161 161 170;
+  --accent-primary: 20 184 166;
+  --accent-emerald: 45 212 191;
+  --accent-cyan: 20 184 166;
+  --accent-amber: 245 158 11;
+  --border-subtle: 46 51 59;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--bg-canvas));
+  color: rgb(var(--text-primary));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Prevent broken Arabic shaping from any letter-spacing utilities */
+[dir="rtl"],
+[dir="rtl"] * {
+  letter-spacing: 0 !important;
+}
+
+[dir="rtl"] p {
+  line-height: 1.7;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--accent-primary) / 0.65);
+}

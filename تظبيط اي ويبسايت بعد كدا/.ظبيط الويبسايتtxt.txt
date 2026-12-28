@@ -1,0 +1,152 @@
+### Component Classes to Define
+- `.card` — Glass card with backdrop-blur, hover glow + lift
+- `.card-glow` — Card with permanent cyan glow shadow
+- `.stat-card` — Compact horizontal stat display
+- `.btn-primary` — Gradient button (cyan→teal) with hover lift + glow
+- `.btn-secondary` — Outlined button with hover border accent
+- `.sidebar-link` — Nav link with icon shift on hover, `.active` gradient state
+- `.glass` — Navbar glass effect with blur + border-bottom
+- `.badge-safe`, `.badge-warning`, `.badge-danger` — Status pills
+
+### Custom Scrollbar
+Style `::-webkit-scrollbar` with theme colors. Thumb hover = accent color.
+
+### State Shape
+```typescript
+interface AppContextType {
+  lang: "ar" | "en";           setLang: (l) => void;
+  theme: "dark" | "light";     setTheme: (t) => void;
+  t: (ar: string, en: string) => string;  // Translation helper
+  dir: "rtl" | "ltr";
+  userName: string;             setUserName: (n) => void;
+  userRole: string;
+  userEmail: string;
+  userPhotoUrl: string | null;  setUserPhotoUrl: (url) => void;
+  firebaseUser: User | null;
+  isLoggedIn: boolean;
+  lowPowerMode: boolean;        setLowPowerMode: (m) => void;
+}
+```
+
+### Rules
+1. **Persist** lang, theme, lowPowerMode to `localStorage` on change.
+2. **Sync** settings to Firebase `/users/{uid}/settings/` on change.
+3. **Load** settings from Firebase on login (overrides localStorage).
+4. **Apply** theme by toggling `.light-mode` class on `<html>`.
+5. **Apply** direction by setting `document.documentElement.dir`.
+6. **Memoize** context value with `useMemo` to prevent re-renders.
+
+
+### Desktop Sidebar
+- Fixed width `220px`, full height, glass background, vertical `PillNav` with animated active indicator.
+- Logo at top, nav links in scrollable area, theme/lang toggles at bottom, user avatar card at very bottom.
+- Hide on auth and landing pages (`if (pathname === "/" || pathname === "/login") return null`).
+
+### Mobile Sidebar
+- Triggered by hamburger. Full-height overlay drawer from right (RTL) or left (LTR) with backdrop dimmer.
+
+### Mobile Taskbar (MobileTaskbar.tsx)
+- Fixed bottom bar, hidden on `sm:` and up. 4-5 main nav items.
+- Active tab gets animated glow indicator using Framer Motion `layoutId`.
+- Icons scale up when active.
+
+
+## §8 — SEARCH SYSTEM (GlobalSearchBar + search.ts)
+
+### Search Index Categories
+Build a searchable index with these result types: `page`, `item`, `action`, `section`.
+
+### Arabic Text Normalization
+```typescript
+function normalizeSearchText(value: string): string {
+  return value.toLowerCase().trim()
+    .replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي")
+    .replace(/ـ/g, "").replace(/\s+/g, " ");
+}
+```
+
+### Scoring: exact match = 100, startsWith = 70, includes = 40.
+### Keyboard: `ArrowUp/Down` to navigate, `Enter` to select, `Escape` to close. Bind `Ctrl+K` / `Cmd+K` globally.
+### Results UI: Grouped by type with type badge, icon per type, subtitle description.
+
+
+### 1. ALWAYS Check Accessibility First
+```typescript
+export function useReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReduced(mq.matches);
+    const h = (e: MediaQueryListEvent) => setReduced(e.matches);
+    mq.addEventListener("change", h);
+    return () => mq.removeEventListener("change", h);
+  }, []);
+  return reduced;
+}
+```
+If `reducedMotion` or `lowPowerMode` → skip ALL animations. Render static content.
+
+
+
+## §12 — ERROR HANDLING & LOADING
+
+### error.tsx (Global Error Boundary)
+- `"use client"` directive required
+- Log error to console
+- Show error icon + localized message + error digest ID
+- Two actions: "Try Again" (`reset()`) + "Go Home" (Link)
+- Styled with `.card` glass design
+
+### not-found.tsx (Custom 404)
+- Animated icon (spring entrance with Framer Motion)
+- Giant "404" text with gradient clip
+- Localized heading + description
+- Two CTAs: "Back to Home" + "Ask AI" / "Search"
+- Floating ambient glow blobs in background
+
+### loading.tsx (Global Loader)
+- Centered spinner + logo pulse
+- `<SiteBackground />` behind
+- Localized "Loading..." text
+
+### Skeleton Components
+- `Skeleton` — Simple pulsing rounded rectangle
+- `SkeletonCard` — Card shape with 3 shimmer lines (title, value, description)
+- `SkeletonSensor` — Sensor card shape with header + value + chart placeholder
+
+---
+
+
+## §14 — PERFORMANCE CHECKLIST
+
+- [ ] `next/dynamic` for heavy components (charts, 3D, PDF generators)
+- [ ] `next/image` with WebP/AVIF for all images
+- [ ] Dynamic imports for Firebase modules (`await import("firebase/database")`)
+- [ ] `useMemo` / `useCallback` on all context values and handlers
+- [ ] Service Worker registration in production for offline caching
+- [ ] `will-change: transform, opacity` on animated elements only during animation
+- [ ] No layout shift: skeleton loaders match final component dimensions
+- [ ] Debounce search input and resize handlers
+- [ ] `<link rel="preconnect">` for external font/API domains
+
+---
+
+
+
+## §15 — RESPONSIVE DESIGN RULES
+
+| Breakpoint | Layout |
+|---|---|
+| `< 640px` (mobile) | No sidebar. Mobile taskbar at bottom. Hamburger → drawer. Single column. |
+| `640-1024px` (tablet) | Collapsible sidebar. 2-column grids. |
+| `> 1024px` (desktop) | Persistent sidebar (220px). Header + main content. Multi-column grids. |
+
+### RTL/LTR Support
+- Set `dir` attribute on root `<div>` from AppContext
+- Use logical CSS properties where possible
+- Conditional padding: `dir === "rtl" ? "pr-9 pl-4 text-right" : "pl-9 pr-4 text-left"`
+- Sidebar border: `border-l` for RTL, `border-r` for LTR
+
+---
+
+
