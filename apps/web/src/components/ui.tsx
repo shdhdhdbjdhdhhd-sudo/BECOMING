@@ -13,9 +13,10 @@ export function BeComingMark({ className = 'h-5 w-5' }: { className?: string }) 
       aria-hidden="true"
       className={className}
     >
-      <rect x="3" y="14" width="5" height="7" rx="1" fill="currentColor" opacity="0.45" />
-      <rect x="9.5" y="9" width="5" height="12" rx="1" fill="currentColor" opacity="0.72" />
-      <rect x="16" y="4" width="5" height="17" rx="1" fill="currentColor" />
+      <rect x="3" y="14" width="4.5" height="7" rx="1" fill="currentColor" opacity="0.45" />
+      <rect x="9.75" y="9" width="4.5" height="12" rx="1" fill="currentColor" opacity="0.72" />
+      <rect x="16.5" y="5" width="4.5" height="16" rx="1" fill="currentColor" />
+      <circle cx="18.75" cy="2.5" r="1.35" fill="currentColor" />
     </svg>
   );
 }
