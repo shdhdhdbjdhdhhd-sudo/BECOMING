@@ -144,21 +144,21 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       {/* Daily Briefing Header — 1 primary CTA + clean secondary text links */}
-      <Card className="p-6">
-        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
-          <div className="flex items-center gap-4">
+      <Card className="p-4 sm:p-6">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center lg:gap-5">
+          <div className="flex items-center gap-3.5 sm:gap-4">
             <CompletionRing
               value={summary.completionScore}
-              size={78}
+              size={72}
               strokeWidth={6}
               label={locale === 'ar' ? 'إنجاز' : 'score'}
             />
-            <div className="space-y-1">
+            <div className="min-w-0 space-y-1">
               <p className="font-en text-xs font-semibold text-muted">
                 {summary.date}{' '}
                 {!isToday && (locale === 'ar' ? '· سجل يوم سابق' : '· Historical view')}
               </p>
-              <h1 className="text-2xl font-bold md:text-3xl">
+              <h1 className="text-xl font-bold sm:text-2xl md:text-3xl">
                 {t.greeting} {summary.user.name.split(' ')[0]}
               </h1>
               <p className="text-xs text-muted">{t.dailyOverview}</p>

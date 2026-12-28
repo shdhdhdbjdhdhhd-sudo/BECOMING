@@ -108,8 +108,8 @@ export function BeComingCompanion() {
   const info = MODE_CONFIG[mode];
   const isAiPage = pathname.includes('/ai');
   const cornerPositionClass = isAiPage
-    ? 'bottom-32 end-3 md:bottom-24 md:end-6'
-    : 'bottom-20 end-3 md:bottom-5 md:end-6';
+    ? 'bottom-[8.5rem] end-2.5 md:bottom-24 md:end-6'
+    : 'bottom-[4.25rem] end-2.5 md:bottom-5 md:end-6';
 
   // 2-frame sprite alternation for active pose
   useEffect(() => {
@@ -153,7 +153,7 @@ export function BeComingCompanion() {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 4 }}
             transition={{ duration: 0.16 }}
-            className="pointer-events-auto w-64 rounded-lg border border-borderSubtle bg-surface p-3.5 shadow-lg"
+            className="pointer-events-auto w-[calc(100vw-1.5rem)] max-w-[16.5rem] rounded-lg border border-borderSubtle bg-surface p-3.5 shadow-lg"
           >
             <div className="mb-1.5 flex items-center justify-between">
               <span className="text-[11px] font-bold text-accent">
@@ -227,11 +227,11 @@ export function BeComingCompanion() {
             alt={locale === 'ar' ? info.ar : info.en}
             draggable={false}
             className={`${
-              mode === 'pushups' ? 'h-24 md:h-28' : 'h-28 md:h-32'
+              mode === 'pushups' ? 'h-14 sm:h-18 md:h-28' : 'h-16 sm:h-20 md:h-32'
             } w-auto select-none object-contain`}
           />
 
-          <span className="mt-0.5 rounded-md border border-borderSubtle bg-surface px-2.5 py-0.5 text-[10px] font-semibold text-ink">
+          <span className="mt-0.5 rounded-md border border-borderSubtle bg-surface px-2 py-0.5 text-[9px] font-semibold text-ink sm:px-2.5 sm:text-[10px]">
             {locale === 'ar' ? info.ar : info.en}
           </span>
         </button>

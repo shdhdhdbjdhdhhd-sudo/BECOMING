@@ -103,10 +103,10 @@ export default function MoneyPage() {
         <div className="flex items-center gap-3">
           <Wallet className="h-5 w-5 text-accent" />
           <div>
-            <h1 className="text-2xl font-bold">
-              {locale === 'ar' ? 'إدارة المصاريف (Money)' : 'Money & Daily Expenses'}
+            <h1 className="text-xl font-bold sm:text-2xl">
+              {locale === 'ar' ? 'إدارة المصاريف' : 'Money & Daily Expenses'}
             </h1>
-            <p className="text-sm text-muted">
+            <p className="text-xs text-muted sm:text-sm">
               {locale === 'ar'
                 ? 'سجّل مصاريفك ودخلك يوم بيوم، واعرف بتصرف فلوسك في إيه بوضوح'
                 : 'Track daily spending, income, categories, and monthly budget'}
@@ -116,22 +116,22 @@ export default function MoneyPage() {
       </div>
 
       {/* KPI Cards */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
         <Card className="space-y-1">
           <div className="text-xs text-muted">{locale === 'ar' ? 'مصروف اليوم' : 'Today'}</div>
-          <div className="font-en text-2xl font-bold text-ink tabular-nums">
+          <div className="font-en text-lg font-bold text-ink tabular-nums sm:text-2xl">
             {(summary?.todayExpense ?? 0).toLocaleString()} {currency}
           </div>
         </Card>
         <Card className="space-y-1">
           <div className="text-xs text-muted">{locale === 'ar' ? 'آخر 7 أيام' : 'Last 7 Days'}</div>
-          <div className="font-en text-2xl font-bold text-ink tabular-nums">
+          <div className="font-en text-lg font-bold text-ink tabular-nums sm:text-2xl">
             {(summary?.weekExpense ?? 0).toLocaleString()} {currency}
           </div>
         </Card>
-        <Card className="space-y-1">
+        <Card className="col-span-2 space-y-1 sm:col-span-1">
           <div className="text-xs text-muted">{locale === 'ar' ? 'مصروف الشهر' : 'This Month'}</div>
-          <div className="font-en text-2xl font-bold text-amberTech tabular-nums">
+          <div className="font-en text-xl font-bold text-amberTech tabular-nums sm:text-2xl">
             {(summary?.monthExpense ?? 0).toLocaleString()} {currency}
           </div>
           {(summary?.monthIncome ?? 0) > 0 && (
@@ -141,7 +141,7 @@ export default function MoneyPage() {
             </div>
           )}
         </Card>
-        <Card className="space-y-2">
+        <Card className="col-span-2 space-y-2 sm:col-span-1">
           <div className="flex items-center justify-between text-xs">
             <span className="text-muted">
               {locale === 'ar' ? 'الميزانية الشهرية' : 'Monthly Budget'}

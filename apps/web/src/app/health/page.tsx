@@ -259,10 +259,10 @@ export default function HealthPage() {
     <div className="space-y-6">
       <div>
         <p className="font-en text-xs text-muted">{selectedDate}</p>
-        <h1 className="text-2xl font-bold">
+        <h1 className="text-xl font-bold sm:text-2xl">
           {locale === 'ar' ? 'الصحة، الوزن، والنشاط' : 'Health, Weight & Activity'}
         </h1>
-        <p className="text-sm text-muted">
+        <p className="text-xs text-muted sm:text-sm">
           {locale === 'ar'
             ? 'متابعة متوسط الوزن الأسبوعي، صور التقدم، الخطوات، النوم، واستيراد Samsung Health'
             : 'Track rolling weight average, progress photos, steps, sleep, and Samsung Health import'}
@@ -322,14 +322,15 @@ export default function HealthPage() {
         </Card>
 
         <Card className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-base font-semibold">
               <Footprints className="h-4 w-4 text-emeraldTech" />
               {t.logSteps} & {t.sleep}
             </h2>
             <Badge variant="neutral">
               <span className="font-en tabular-nums">
-                {activity?.totals.steps.toLocaleString() ?? 0} steps ({selectedDate})
+                {activity?.totals.steps.toLocaleString() ?? 0}{' '}
+                {locale === 'ar' ? 'خطوة' : 'steps'}
               </span>
             </Badge>
           </div>

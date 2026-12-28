@@ -209,10 +209,10 @@ export default function NutritionPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="font-en text-xs text-muted">{selectedDate}</p>
-          <h1 className="text-2xl font-bold">
+          <h1 className="text-xl font-bold sm:text-2xl">
             {locale === 'ar' ? 'التغذية وحساب السعرات' : 'Nutrition & Macro Tracker'}
           </h1>
-          <p className="text-sm text-muted">
+          <p className="text-xs text-muted sm:text-sm">
             {locale === 'ar'
               ? 'اختر من قاعدة الأطعمة، أضف أكلة يدوية حرة، أو سجّل وجباتك المتكررة بضغطة'
               : 'Search food catalog, log freeform calories manually, or 1-click log saved templates'}
@@ -246,17 +246,17 @@ export default function NutritionPage() {
             options={[
               {
                 value: 'database',
-                label: locale === 'ar' ? 'قائمة الأطعمة' : 'Catalog',
+                label: locale === 'ar' ? 'الأطعمة' : 'Catalog',
                 icon: <Search className="h-3.5 w-3.5" />,
               },
               {
                 value: 'manual',
-                label: locale === 'ar' ? 'أكلة يدوية (حر)' : 'Manual Entry',
+                label: locale === 'ar' ? 'أكلة حرة' : 'Manual',
                 icon: <PenLine className="h-3.5 w-3.5" />,
               },
               {
                 value: 'templates',
-                label: locale === 'ar' ? 'وجبات متكررة' : 'Templates',
+                label: locale === 'ar' ? 'جاهزة' : 'Templates',
                 icon: <BookmarkPlus className="h-3.5 w-3.5" />,
               },
             ]}
@@ -283,45 +283,51 @@ export default function NutritionPage() {
                   <button
                     key={food.id}
                     onClick={() => addFoodToDraft(food)}
-                    className="flex items-center justify-between rounded-lg border border-borderSubtle bg-canvas/60 p-3 text-start transition hover:border-accent/50"
+                    className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-borderSubtle bg-canvas/60 p-3 text-start transition hover:border-accent/50"
                   >
-                    <div>
-                      <div className="text-sm font-semibold">
+                    <div className="min-w-0">
+                      <div className="truncate text-sm font-semibold">
                         {locale === 'ar' && food.nameAr ? food.nameAr : food.name}
                       </div>
-                      <div className="font-en text-[11px] text-muted tabular-nums">
+                      <div className="truncate font-en text-[11px] text-muted tabular-nums">
                         {food.calories} kcal · P {food.protein}g / {food.basisGrams}g
                       </div>
                     </div>
-                    <Plus className="h-4 w-4 text-accent" />
+                    <Plus className="h-4 w-4 shrink-0 text-accent" />
                   </button>
                 ))}
               </div>
 
               <div className="space-y-3 border-t border-borderSubtle pt-4">
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
                   <input
                     value={mealName}
                     onChange={(e) => setMealName(e.target.value)}
-                    className="min-w-[160px] flex-1 rounded-lg border border-borderSubtle bg-canvas px-3 py-2 text-sm outline-none focus:border-accent"
+                    className="min-w-0 w-full rounded-lg border border-borderSubtle bg-canvas px-3 py-2 text-sm outline-none focus:border-accent sm:min-w-[160px] sm:flex-1"
                     placeholder={locale === 'ar' ? 'اسم الوجبة' : 'Meal Name'}
                   />
-                  <Button
-                    disabled={selectedItems.length === 0 || logMealMutation.isPending}
-                    onClick={() => logMealMutation.mutate()}
-                  >
-                    <Utensils className="h-4 w-4" />
-                    {locale === 'ar' ? 'حفظ الوجبة' : 'Log Meal'}
-                  </Button>
-                  <Button
-                    variant="secondary"
-                    disabled={selectedItems.length === 0 || saveTemplateMutation.isPending}
-                    onClick={() => saveTemplateMutation.mutate()}
-                    title={locale === 'ar' ? 'حفظ كوجبة متكررة أو وصفة' : 'Save as reusable template'}
-                  >
-                    <BookmarkPlus className="h-4 w-4" />
-                    {locale === 'ar' ? 'حفظ كـ Template' : 'Save Template'}
-                  </Button>
+                  <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
+                    <Button
+                      disabled={selectedItems.length === 0 || logMealMutation.isPending}
+                      onClick={() => logMealMutation.mutate()}
+                      className="text-xs sm:text-sm"
+                    >
+                      <Utensils className="h-4 w-4 shrink-0" />
+                      <span className="truncate">{locale === 'ar' ? 'حفظ الوجبة' : 'Log Meal'}</span>
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      disabled={selectedItems.length === 0 || saveTemplateMutation.isPending}
+                      onClick={() => saveTemplateMutation.mutate()}
+                      title={locale === 'ar' ? 'حفظ كوجبة متكررة أو وصفة' : 'Save as reusable template'}
+                      className="text-xs sm:text-sm"
+                    >
+                      <BookmarkPlus className="h-4 w-4 shrink-0" />
+                      <span className="truncate">
+                        {locale === 'ar' ? 'حفظ كوجبة جاهزة' : 'Save Template'}
+                      </span>
+                    </Button>
+                  </div>
                 </div>
 
                 {selectedItems.length > 0 && (

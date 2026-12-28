@@ -30,7 +30,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-lg border border-borderSubtle bg-surface p-5 transition-colors ${className}`}
+      className={`min-w-0 rounded-lg border border-borderSubtle bg-surface p-4 transition-colors sm:p-5 ${className}`}
     >
       {children}
     </div>
@@ -129,7 +129,7 @@ export function SegmentedControl<T extends string>({
             key={opt.value}
             type="button"
             onClick={() => onChange(opt.value)}
-            className={`relative flex items-center justify-center gap-1.5 rounded py-2 text-xs font-semibold transition-colors ${
+            className={`relative flex min-w-0 items-center justify-center rounded px-1.5 py-2 text-[11px] font-semibold transition-colors sm:px-2 sm:text-xs ${
               active ? 'text-ink' : 'text-muted hover:text-ink'
             }`}
           >
@@ -140,9 +140,9 @@ export function SegmentedControl<T extends string>({
                 className="absolute inset-0 rounded border border-borderSubtle bg-surface"
               />
             )}
-            <span className="relative z-10 flex items-center gap-1.5">
-              {opt.icon}
-              <span>{opt.label}</span>
+            <span className="relative z-10 flex min-w-0 items-center justify-center gap-1">
+              {opt.icon && <span className="shrink-0">{opt.icon}</span>}
+              <span className="truncate">{opt.label}</span>
             </span>
           </button>
         );

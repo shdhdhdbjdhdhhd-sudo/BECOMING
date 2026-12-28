@@ -248,10 +248,10 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">
+        <h1 className="text-xl font-bold sm:text-2xl">
           {locale === 'ar' ? 'الملف الشخصي، الأمان، والحسابات' : 'Profile, Security & Body Metrics'}
         </h1>
-        <p className="text-sm text-muted">
+        <p className="text-xs text-muted sm:text-sm">
           {locale === 'ar'
             ? 'حسابات Mifflin-St Jeor الدقيقة، تغيير كلمة المرور، التنبيهات، وتصدير بياناتك'
             : 'Mifflin-St Jeor BMR/TDEE calculator, password security, reminders, and data export'}

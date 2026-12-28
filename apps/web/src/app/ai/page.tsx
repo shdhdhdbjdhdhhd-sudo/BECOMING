@@ -232,19 +232,25 @@ export default function AiAssistantPage() {
         }));
 
   return (
-    <div className="flex h-[calc(100vh-11rem)] flex-col gap-4 md:h-[calc(100vh-7rem)]">
+    <div className="flex h-[calc(100dvh-10rem)] flex-col gap-3 md:h-[calc(100dvh-7.5rem)] md:gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
           <div className="relative shrink-0">
             <img
               src="/avatar/sayed-bitmoji.jpg"
               alt="Be Coming Coach"
-              className="h-11 w-11 rounded-md border border-borderSubtle object-cover"
+              className="h-10 w-10 rounded-md border border-borderSubtle object-cover sm:h-11 sm:w-11"
             />
           </div>
-          <div>
-            <h1 className="text-2xl font-bold">
-              {locale === 'ar' ? 'المساعد الشخصي (Be Coming)' : 'Be Coming Assistant'}
+          <div className="min-w-0">
+            <h1 className="text-lg font-bold sm:text-2xl">
+              {locale === 'ar' ? (
+                <>
+                  المساعد الشخصي · <span dir="ltr">Be Coming</span>
+                </>
+              ) : (
+                'Be Coming Assistant'
+              )}
             </h1>
             <p className="mt-0.5 text-xs text-muted">
               {locale === 'ar'
@@ -380,9 +386,13 @@ export default function AiAssistantPage() {
               ? 'اكتب رسالتك هنا (مثلاً: أكلت 200 جرام فراخ و150 جرام رز)...'
               : 'Ask Be Coming AI or log meals, water, tasks...'
           }
-          className="flex-1 rounded-lg border border-borderSubtle bg-surface px-4 py-3 text-sm outline-none focus:border-accent"
+          className="min-w-0 flex-1 rounded-lg border border-borderSubtle bg-surface px-3.5 py-2.5 text-sm outline-none focus:border-accent sm:px-4 sm:py-3"
         />
-        <Button type="submit" disabled={!input.trim() || chatMutation.isPending} className="px-5">
+        <Button
+          type="submit"
+          disabled={!input.trim() || chatMutation.isPending}
+          className="shrink-0 px-4 sm:px-5"
+        >
           <Send className="h-4 w-4" />
         </Button>
       </form>

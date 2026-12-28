@@ -60,11 +60,11 @@ export default function WorkoutsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold">
-            <Dumbbell className="h-6 w-6 text-accent" />
+          <h1 className="flex items-center gap-2 text-xl font-bold sm:text-2xl">
+            <Dumbbell className="h-5 w-5 shrink-0 text-accent sm:h-6 sm:w-6" />
             {locale === 'ar' ? 'مخطط التمارين المنزلية' : 'Home Workout Planner'}
           </h1>
-          <p className="text-sm text-muted">
+          <p className="text-xs text-muted sm:text-sm">
             {locale === 'ar'
               ? 'برنامج متدرج بدون أدوات، مصمم لحماية النفس والمفاصل وبناء القوة تدريجياً'
               : 'Progressive no-equipment home strength routine designed for safety & stamina'}
@@ -142,7 +142,7 @@ export default function WorkoutsPage() {
                           {ex.targetSets} × {ex.targetReps}
                         </div>
                         <div className="text-[11px] text-muted tabular-nums">
-                          Rest {ex.restSeconds}s
+                          {locale === 'ar' ? `راحة ${ex.restSeconds} ث` : `Rest ${ex.restSeconds}s`}
                         </div>
                       </div>
                     </button>

@@ -223,12 +223,12 @@ export default function PlannerPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">
+          <h1 className="text-xl font-bold sm:text-2xl">
             {locale === 'ar'
               ? 'الأهداف، القوائم، والمهام'
               : 'Goals, Checklists & Daily Tasks'}
           </h1>
-          <p className="text-sm text-muted">
+          <p className="text-xs text-muted sm:text-sm">
             {locale === 'ar'
               ? 'تابع نسبة تحقيق أهدافك، قوائم الأماكن والمشتريات، ومهامك اليومية'
               : 'Track goal completion percentages, places/buy/do checklists, and daily tasks'}
@@ -273,12 +273,12 @@ export default function PlannerPage() {
                 ? 'أضف هدف جديد (مثلاً: قراءة 12 كتاب، تجميع مبلغ، الوصول لـ 120 كجم)'
                 : 'New goal (e.g. Read 12 books, Save 20k, Reach 120 kg)'
             }
-            className="rounded-lg border border-borderSubtle bg-surface px-3 py-2 text-sm outline-none focus:border-accent sm:col-span-5"
+            className="min-w-0 w-full rounded-lg border border-borderSubtle bg-surface px-3 py-2 text-sm outline-none focus:border-accent sm:col-span-5"
           />
           <select
             value={goalCategory}
             onChange={(e) => setGoalCategory(e.target.value)}
-            className="rounded-lg border border-borderSubtle bg-surface px-2.5 py-2 text-xs sm:col-span-2"
+            className="min-w-0 w-full rounded-lg border border-borderSubtle bg-surface px-2.5 py-2 text-xs sm:col-span-2"
           >
             {GOAL_CATEGORIES.map((c) => (
               <option key={c.id} value={c.id}>
@@ -292,7 +292,7 @@ export default function PlannerPage() {
             value={goalStart}
             onChange={(e) => setGoalStart(e.target.value)}
             placeholder={locale === 'ar' ? 'البداية' : 'Start'}
-            className="rounded-lg border border-borderSubtle bg-surface px-2.5 py-2 font-en text-xs sm:col-span-1"
+            className="min-w-0 w-full rounded-lg border border-borderSubtle bg-surface px-2.5 py-2 font-en text-xs sm:col-span-1"
           />
           <input
             type="number"
@@ -300,18 +300,18 @@ export default function PlannerPage() {
             value={goalTarget}
             onChange={(e) => setGoalTarget(e.target.value)}
             placeholder={locale === 'ar' ? 'الهدف' : 'Target'}
-            className="rounded-lg border border-borderSubtle bg-surface px-2.5 py-2 font-en text-xs sm:col-span-1"
+            className="min-w-0 w-full rounded-lg border border-borderSubtle bg-surface px-2.5 py-2 font-en text-xs sm:col-span-1"
           />
           <input
             value={goalUnit}
             onChange={(e) => setGoalUnit(e.target.value)}
             placeholder={locale === 'ar' ? 'الوحدة' : 'Unit'}
-            className="rounded-lg border border-borderSubtle bg-surface px-2.5 py-2 text-xs sm:col-span-1"
+            className="min-w-0 w-full rounded-lg border border-borderSubtle bg-surface px-2.5 py-2 text-xs sm:col-span-1"
           />
           <Button
             type="submit"
             disabled={!goalTitle.trim() || createGoalMutation.isPending}
-            className="text-xs sm:col-span-2"
+            className="w-full text-xs sm:col-span-2"
           >
             <Plus className="h-4 w-4" />
             {locale === 'ar' ? 'إضافة هدف' : 'Add Goal'}
@@ -522,13 +522,13 @@ export default function PlannerPage() {
                       ? 'أضف عنصر جديد للقائمة...'
                       : 'Add item to checklist...'
               }
-              className="rounded-lg border border-borderSubtle bg-canvas px-3 py-2 text-sm outline-none focus:border-accent sm:col-span-5"
+              className="min-w-0 w-full rounded-lg border border-borderSubtle bg-canvas px-3 py-2 text-sm outline-none focus:border-accent sm:col-span-5"
             />
             <input
               value={itemNote}
               onChange={(e) => setItemNote(e.target.value)}
               placeholder={locale === 'ar' ? 'ملاحظة / عنوان' : 'Note / location'}
-              className="rounded-lg border border-borderSubtle bg-canvas px-3 py-2 text-xs outline-none focus:border-accent sm:col-span-3"
+              className="min-w-0 w-full rounded-lg border border-borderSubtle bg-canvas px-3 py-2 text-xs outline-none focus:border-accent sm:col-span-3"
             />
             <input
               type="number"
@@ -536,19 +536,19 @@ export default function PlannerPage() {
               value={itemCost}
               onChange={(e) => setItemCost(e.target.value)}
               placeholder={locale === 'ar' ? 'التكلفة ج.م' : 'Cost'}
-              className="rounded-lg border border-borderSubtle bg-canvas px-2.5 py-2 font-en text-xs outline-none focus:border-accent sm:col-span-2"
+              className="min-w-0 w-full rounded-lg border border-borderSubtle bg-canvas px-2.5 py-2 font-en text-xs outline-none focus:border-accent sm:col-span-2"
             />
             <Button
               type="submit"
               disabled={!itemTitle.trim() || createBucketMutation.isPending}
-              className="text-xs sm:col-span-2"
+              className="w-full text-xs sm:col-span-2"
             >
               <Plus className="h-4 w-4" />
               {locale === 'ar' ? 'إضافة' : 'Add'}
             </Button>
           </form>
 
-          <div className="w-60">
+          <div className="w-full max-w-[16rem]">
             <SegmentedControl
               layoutId="bucket-filter"
               value={listFilter}
@@ -626,12 +626,12 @@ export default function PlannerPage() {
               value={taskTitle}
               onChange={(e) => setTaskTitle(e.target.value)}
               placeholder={locale === 'ar' ? 'أضف مهمة جديدة...' : 'Add a task...'}
-              className="flex-1 rounded-lg border border-borderSubtle bg-canvas px-3 py-2 text-sm outline-none focus:border-accent"
+              className="min-w-0 flex-1 rounded-lg border border-borderSubtle bg-canvas px-3 py-2 text-sm outline-none focus:border-accent"
             />
             <select
               value={taskPriority}
               onChange={(e) => setTaskPriority(Number(e.target.value))}
-              className="rounded-lg border border-borderSubtle bg-canvas px-2.5 py-2 text-xs"
+              className="shrink-0 rounded-lg border border-borderSubtle bg-canvas px-2.5 py-2 text-xs"
             >
               <option value={1}>P1</option>
               <option value={2}>P2</option>
@@ -640,7 +640,7 @@ export default function PlannerPage() {
             <Button
               disabled={!taskTitle.trim()}
               onClick={() => createTaskMutation.mutate()}
-              className="px-3"
+              className="shrink-0 px-3"
             >
               <Plus className="h-4 w-4" />
             </Button>

@@ -512,17 +512,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const navItems = useMemo(
     () => [
-      { href: '/', label: t.nav.overview, keywords: 'overview home dashboard اليوم الرئيسية ملخص', icon: LayoutDashboard },
-      { href: '/nutrition', label: t.nav.nutrition, keywords: 'nutrition food meals calories macros التغذية وجبات سعرات اكل', icon: Utensils },
-      { href: '/workouts', label: t.nav.workouts, keywords: 'workouts training fitness gym التمارين رياضة حديد مقاومة', icon: Dumbbell },
-      { href: '/health', label: t.nav.health, keywords: 'health weight steps sleep samsung الصحة وزن خطوات نوم صور', icon: Activity },
-      { href: '/habits', label: t.nav.habits, keywords: 'habits journal mood week العادات يوميات مود اسبوع', icon: CalendarDays },
-      { href: '/money', label: t.nav.money, keywords: 'money expenses budget spending مصاريف فلوس ميزانية دخل', icon: Wallet },
-      { href: '/planner', label: t.nav.planner, keywords: 'planner tasks goals checklist places buy المهام اهداف قوائم اماكن مشتريات', icon: CheckSquare },
-      { href: '/ai', label: t.nav.ai, keywords: 'ai assistant chat coach المساعد الذكي تحليل', icon: Bot },
-      { href: '/settings', label: t.nav.settings, keywords: 'settings profile security password الاعدادات حساب امان', icon: Settings },
+      { href: '/', label: t.nav.overview, shortLabel: locale === 'ar' ? 'اليوم' : 'Today', keywords: 'overview home dashboard اليوم الرئيسية ملخص', icon: LayoutDashboard },
+      { href: '/nutrition', label: t.nav.nutrition, shortLabel: locale === 'ar' ? 'التغذية' : 'Food', keywords: 'nutrition food meals calories macros التغذية وجبات سعرات اكل', icon: Utensils },
+      { href: '/workouts', label: t.nav.workouts, shortLabel: locale === 'ar' ? 'التمارين' : 'Train', keywords: 'workouts training fitness gym التمارين رياضة حديد مقاومة', icon: Dumbbell },
+      { href: '/health', label: t.nav.health, shortLabel: locale === 'ar' ? 'الصحة' : 'Health', keywords: 'health weight steps sleep samsung الصحة وزن خطوات نوم صور', icon: Activity },
+      { href: '/habits', label: t.nav.habits, shortLabel: locale === 'ar' ? 'العادات' : 'Habits', keywords: 'habits journal mood week العادات يوميات مود اسبوع', icon: CalendarDays },
+      { href: '/money', label: t.nav.money, shortLabel: locale === 'ar' ? 'المصاريف' : 'Money', keywords: 'money expenses budget spending مصاريف فلوس ميزانية دخل', icon: Wallet },
+      { href: '/planner', label: t.nav.planner, shortLabel: locale === 'ar' ? 'الأهداف' : 'Goals', keywords: 'planner tasks goals checklist places buy المهام اهداف قوائم اماكن مشتريات', icon: CheckSquare },
+      { href: '/ai', label: t.nav.ai, shortLabel: locale === 'ar' ? 'المساعد' : 'AI', keywords: 'ai assistant chat coach المساعد الذكي تحليل', icon: Bot },
+      { href: '/settings', label: t.nav.settings, shortLabel: locale === 'ar' ? 'الإعدادات' : 'Settings', keywords: 'settings profile security password الاعدادات حساب امان', icon: Settings },
     ],
-    [t],
+    [t, locale],
   );
 
   const filteredNav = useMemo(() => {
@@ -703,21 +703,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Sticky Header */}
-        <header className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle bg-surface px-4 py-2.5 md:px-7">
-          <div className="flex items-center gap-2">
+        <header className="sticky top-0 z-50 flex items-center justify-between gap-1.5 border-b border-borderSubtle bg-surface px-2.5 py-2 sm:gap-2 sm:px-5 md:px-7 md:py-2.5">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
             <button
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation menu"
-              className="rounded-md border border-borderSubtle bg-canvas p-1.5 text-ink md:hidden"
+              className="shrink-0 rounded-md border border-borderSubtle bg-canvas p-1.5 text-ink md:hidden"
             >
               <Menu className="h-4 w-4" />
             </button>
 
             {/* Global Date Switcher */}
-            <div className="flex items-center gap-1 rounded-md border border-borderSubtle bg-canvas px-1.5 py-1">
+            <div className="flex min-w-0 items-center gap-0.5 rounded-md border border-borderSubtle bg-canvas px-1 py-1 sm:gap-1 sm:px-1.5">
               <button
                 onClick={() => shiftDate(-1)}
-                className="rounded p-1 text-muted hover:bg-elevated hover:text-ink"
+                className="shrink-0 rounded p-0.5 text-muted hover:bg-elevated hover:text-ink sm:p-1"
                 aria-label={locale === 'ar' ? 'اليوم السابق' : 'Previous day'}
               >
                 {locale === 'ar' ? (
@@ -726,20 +726,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <ChevronLeft className="h-3.5 w-3.5" />
                 )}
               </button>
-              <div className="flex items-center gap-1.5 px-1">
-                <Calendar className="h-3.5 w-3.5 text-accent" />
+              <div className="relative flex shrink-0 items-center gap-1 px-0.5 sm:px-1">
+                <Calendar className="hidden h-3.5 w-3.5 shrink-0 text-accent sm:block" />
+                <span className="pointer-events-none whitespace-nowrap font-en text-[11px] font-semibold tabular-nums text-ink sm:hidden">
+                  {selectedDate.slice(5)}
+                </span>
                 <input
                   type="date"
                   value={selectedDate}
                   max={todayStr}
+                  aria-label={locale === 'ar' ? 'اختر التاريخ' : 'Select date'}
                   onChange={(e) => e.target.value && setSelectedDate(e.target.value)}
-                  className="bg-transparent font-en text-xs font-medium outline-none"
+                  className="absolute inset-0 cursor-pointer opacity-0 sm:static sm:w-auto sm:cursor-auto sm:bg-transparent sm:font-en sm:text-xs sm:font-medium sm:opacity-100 sm:outline-none"
                 />
               </div>
               <button
                 onClick={() => shiftDate(1)}
                 disabled={isToday}
-                className="rounded p-1 text-muted hover:bg-elevated hover:text-ink disabled:opacity-30"
+                className="shrink-0 rounded p-0.5 text-muted hover:bg-elevated hover:text-ink disabled:opacity-30 sm:p-1"
                 aria-label={locale === 'ar' ? 'اليوم التالي' : 'Next day'}
               >
                 {locale === 'ar' ? (
@@ -751,7 +755,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {!isToday && (
                 <button
                   onClick={() => setSelectedDate(todayStr)}
-                  className="rounded bg-elevated px-2 py-0.5 text-[11px] font-semibold text-accent"
+                  className="shrink-0 rounded bg-elevated px-1.5 py-0.5 text-[10px] font-semibold text-accent sm:px-2 sm:text-[11px]"
                 >
                   {locale === 'ar' ? 'اليوم' : 'Today'}
                 </button>
@@ -770,37 +774,38 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </button>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
             <Button
               variant="secondary"
               onClick={() => handleQuickWater(250)}
-              className="px-2.5 py-1.5 text-xs"
+              className="px-2 py-1 text-[11px] sm:px-2.5 sm:py-1.5 sm:text-xs"
             >
-              <Droplets className="h-3.5 w-3.5 text-accent" />
-              {t.addWater250}
+              <Droplets className="h-3.5 w-3.5 shrink-0 text-accent" />
+              <span className="whitespace-nowrap sm:hidden">+250مل</span>
+              <span className="hidden whitespace-nowrap sm:inline">{t.addWater250}</span>
             </Button>
             <Button
               variant="ghost"
               onClick={() => setLocale(locale === 'ar' ? 'en' : 'ar')}
-              className="px-2 py-1.5 text-xs"
+              className="px-1.5 py-1.5 text-[11px] sm:px-2 sm:text-xs"
               aria-label="Toggle language"
             >
-              <Globe className="h-4 w-4" />
+              <Globe className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               {locale === 'ar' ? 'EN' : 'AR'}
             </Button>
             <Button
               variant="ghost"
               onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-              className="px-2 py-1.5"
+              className="px-1.5 py-1.5 sm:px-2"
               aria-label="Toggle theme"
             >
-              {resolvedTheme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              {resolvedTheme === 'dark' ? <Sun className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> : <Moon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
             </Button>
           </div>
         </header>
 
-        <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col p-4 pb-52 md:p-7 md:pb-48">
-          <div className="flex-1">{children}</div>
+        <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-3.5 py-4 pb-28 sm:px-6 md:p-7 md:pb-32">
+          <div className="min-w-0 flex-1">{children}</div>
           <footer className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-borderSubtle pt-4 text-xs text-muted">
             <span className="font-en">© {new Date().getFullYear()} Be Coming</span>
             <div className="flex items-center gap-4">
@@ -819,7 +824,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <BeComingCompanion />
 
       {/* Mobile Bottom Navigation */}
-      <nav className="pb-safe fixed inset-x-0 bottom-0 z-40 flex items-center justify-around border-t border-borderSubtle bg-surface pt-2 md:hidden">
+      <nav className="pb-safe fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-borderSubtle bg-surface px-1 pt-1.5 md:hidden">
         {navItems.slice(0, 5).map((item) => {
           const Icon = item.icon;
           const active = pathname === item.href;
@@ -827,7 +832,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Link
               key={item.href}
               href={item.href}
-              className={`relative flex flex-col items-center gap-1 rounded-md px-3 py-1 text-[10px] font-medium transition-colors ${
+              className={`relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-md px-1 py-1 text-[10px] font-medium transition-colors ${
                 active ? 'text-accent' : 'text-muted'
               }`}
             >
@@ -838,8 +843,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   className="absolute inset-0 rounded-md bg-elevated"
                 />
               )}
-              <Icon className="relative z-10 h-4 w-4" />
-              <span className="relative z-10">{item.label}</span>
+              <Icon className="relative z-10 h-4 w-4 shrink-0" />
+              <span className="relative z-10 max-w-full truncate leading-tight">
+                {item.shortLabel}
+              </span>
             </Link>
           );
         })}

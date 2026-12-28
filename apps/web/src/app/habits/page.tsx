@@ -165,12 +165,12 @@ export default function HabitsJournalPage() {
         <div className="flex items-center gap-3">
           <CalendarDays className="h-5 w-5 text-accent" />
           <div>
-            <h1 className="text-2xl font-bold">
+            <h1 className="text-xl font-bold sm:text-2xl">
               {locale === 'ar'
                 ? 'العادات الأسبوعية واليوميات'
                 : 'Weekly Habits, Mood & Journal'}
             </h1>
-            <p className="text-sm text-muted">
+            <p className="text-xs text-muted sm:text-sm">
               {locale === 'ar'
                 ? 'تابع نسبة إنجازك لكل يوم في الأسبوع واكتب ملخص يومك ومودك بحرية'
                 : 'Track daily completion % across all 7 days with your personal journal & mood'}
@@ -229,7 +229,7 @@ export default function HabitsJournalPage() {
             const { weekday, shortDate } = formatDayLabel(day.dayKey, locale);
             const isSelected = activeDay?.dayKey === day.dayKey;
             const isToday = day.dayKey === todayKey;
-            const moodObj = MOOD_OPTIONS.find((m) => m.id === day.journal.mood);
+            const moodObj = MOOD_OPTIONS.find((m) => m.id === day.journal?.mood);
 
             return (
               <button
@@ -319,9 +319,13 @@ export default function HabitsJournalPage() {
                   ? 'أضف عادة جديدة (ذاكرت، قريت كتاب، شربت مياه، مشي...)'
                   : 'Add custom habit (Read 10 pages, Study, Walk, Drink water...)'
               }
-              className="flex-1 rounded-lg border border-borderSubtle bg-canvas px-3.5 py-2 text-sm outline-none focus:border-accent"
+              className="min-w-0 flex-1 rounded-lg border border-borderSubtle bg-canvas px-3 py-2 text-sm outline-none focus:border-accent"
             />
-            <Button type="submit" disabled={!newHabitName.trim() || createHabitMutation.isPending}>
+            <Button
+              type="submit"
+              disabled={!newHabitName.trim() || createHabitMutation.isPending}
+              className="shrink-0"
+            >
               <Plus className="h-4 w-4" />
               {locale === 'ar' ? 'إضافة' : 'Add'}
             </Button>
