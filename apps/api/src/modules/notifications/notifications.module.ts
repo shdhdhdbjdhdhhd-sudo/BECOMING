@@ -19,10 +19,13 @@ import {
   pushSubscriptionSchema,
   updateNotificationPreferencesSchema,
 } from '@myday/validators';
-import * as webpush from 'web-push';
+import type * as WebPushModule from 'web-push';
 import { z } from 'zod';
 import { AuthUser, CurrentUser, JwtAuthGuard, ZodValidationPipe } from '../../common/common';
 import { PrismaService } from '../../prisma/prisma.module';
+
+// Preserve native ESM import() in compiled CommonJS output for web-push@4
+const importWebPush = new Function('return import("web-push")') as () => Promise<typeof WebPushModule>;
 
 export interface PushPayload {
   title: string;
@@ -34,6 +37,8 @@ export interface PushPayload {
 export class NotificationsService implements OnModuleInit, OnModuleDestroy {
   private readonly logger = new Logger(NotificationsService.name);
   private vapidReady = false;
+  private vapidConfig: { subject: string; publicKey: string; privateKey: string } | null = null;
+  private webpushPromise: Promise<typeof WebPushModule> | null = null;
   private scheduler?: NodeJS.Timeout;
 
   constructor(private readonly prisma: PrismaService) {}
@@ -44,13 +49,14 @@ export class NotificationsService implements OnModuleInit, OnModuleDestroy {
     const subject = process.env.VAPID_SUBJECT?.trim() || 'mailto:support@becoming.local';
 
     if (publicKey && privateKey) {
-      try {
-        webpush.setVapidDetails(subject, publicKey, privateKey);
-        this.vapidReady = true;
-        this.logger.log('Web Push VAPID configured');
-      } catch (err) {
-        this.logger.warn(`Failed to configure VAPID: ${(err as Error).message}`);
-      }
+      this.vapidConfig = { subject, publicKey, privateKey };
+      this.vapidReady = true;
+      void this.getWebPush()
+        .then(() => this.logger.log('Web Push VAPID configured'))
+        .catch((err) => {
+          this.vapidReady = false;
+          this.logger.warn(`Failed to configure VAPID: ${(err as Error).message}`);
+        });
     }
 
     if (process.env.VERCEL !== '1') {
@@ -144,10 +150,27 @@ export class NotificationsService implements OnModuleInit, OnModuleDestroy {
     };
   }
 
+  private async getWebPush(): Promise<typeof WebPushModule> {
+    if (!this.webpushPromise) {
+      this.webpushPromise = importWebPush().then((wp) => {
+        if (this.vapidConfig) {
+          wp.setVapidDetails(
+            this.vapidConfig.subject,
+            this.vapidConfig.publicKey,
+            this.vapidConfig.privateKey,
+          );
+        }
+        return wp;
+      });
+    }
+    return this.webpushPromise;
+  }
+
   async sendToUser(userId: string, payload: PushPayload) {
     if (!this.vapidReady) {
       return { sent: 0, failed: 0, cleaned: 0, reason: 'VAPID not configured' };
     }
+    const webpush = await this.getWebPush();
     const subs = await this.prisma.pushSubscription.findMany({ where: { userId } });
     if (subs.length === 0) {
       return { sent: 0, failed: 0, cleaned: 0, reason: 'No active subscriptions' };
